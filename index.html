@@ -35,8 +35,19 @@
                     <option value="Finance">Finance</option>
                     <option value="Marketing">Marketing</option>
                 </select>
-            </div>
 
+                <div class="sort-controls">
+                    <label for="sortEmployees">Sort Employees:</label>
+                    <select id="sortEmployees">
+                        <option value="">Default Order</option>
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="date-new">Joining Date (Newest First)</option>
+                        <option value="date-old">Joining Date (Oldest First)</option>
+                    </select>
+                </div>
+
+            </div>
 
             <div class="view-toggle">
                 <button id="gridView" class="active">Grid View</button>
@@ -46,6 +57,16 @@
             <div id="employee-list"></div>
         </section>
     </main>
+
+    <div class="profile-modal" id="profileModal">
+        <div class="profile-content">
+            <button class="profile-close" id="profileClose">&times;</button>
+            <h2>Employee Profile</h2>
+            <div id="profileDetails">
+
+            </div>
+        </div>
+    </div>
 
     <script src="js/script.js"></script>
 </body>

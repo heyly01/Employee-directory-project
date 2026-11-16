@@ -43,6 +43,10 @@ $(document).ready(function () {
                     <button class="details-btn" data-id="${employee.id}">
                         View Details
                     </button>
+
+                    <button class="profile-btn" data-id="${employee.id}">
+                        View Profile
+                    </button>
                     
                     <div class="employee-details" id="details-${employee.id}" style="display:none;">
 
@@ -98,6 +102,75 @@ $(document).ready(function () {
     });
 
 
+    $("#employee-list").on("click", ".profile-btn", function () {
+        let employeeId = $(this).data("id");
+        let employee = employeesData.find(function (emp) {
+            return emp.id === employeeId;
+        });
+
+        if (!employee) {
+            return;
+        }
+
+
+        let profile = `
+    <div class="profile-header">
+        <div class="profile">
+            ${employee.name.split(" ").map(word => word[0]).join("")}
+        </div>
+
+        <h3>${employee.name}</h3>
+        <p>${employee.designation}</p>
+        <span class="department-badge">${employee.department}</span>
+    </div>
+
+    <div class="profile-information">
+
+        <h4>Personal Information</h4>
+
+        <p><strong>Employee ID:</strong> ${employee.id}</p>
+        <p><strong>Full Name:</strong> ${employee.name}</p>
+
+        <h4>Contact Information</h4>
+
+        <p><strong>Email:</strong> ${employee.email}</p>
+        <p><strong>Phone:</strong> ${employee.phone}</p>
+        <p><strong>Location:</strong> ${employee.location}</p>
+
+        <h4>Professional Information</h4>
+
+        <p><strong>Designation:</strong> ${employee.designation}</p>
+        <p><strong>Department:</strong> ${employee.department}</p>
+        <p><strong>Joining Date:</strong> ${employee.joined}</p>
+
+        <p><strong>Skills:</strong></p>
+
+        <div class="skills-list">
+            ${employee.skills.map(skill => `<span class="skill-badge">${skill}</span>`).join("")}
+        </div>
+
+        <p><strong>About:</strong></p>
+        <p>${employee.bio}</p>
+
+    </div>
+`;
+
+
+        $("#profileDetails").html(profile);
+        $("#profileModal").css("display", "flex");
+    });
+
+    $("#profileClose").on("click", function () {
+        $("#profileModal").hide();
+    });
+
+    $("#profileModal").on("click", function (event) {
+        if (event.target === this) {
+            $(this).hide();
+        }
+    });
+
+
     function filterEmployees() {
 
         let searchValue = $("#searchEmployee").val().toLowerCase();
@@ -111,7 +184,33 @@ $(document).ready(function () {
             return (nameMatch || roleMatch || emailMatch) && departmentMatch;
         });
 
-        displayEmployees(filteredEmployees);
+        let sortBy = $("#sortEmployees").val();
+        let sortedEmployees = sortEmployees(filteredEmployees, sortBy);
+        displayEmployees(sortedEmployees);
+    }
+
+    function sortEmployees(employees, sortBy) {
+        let sortedEmployees = [...employees];
+        if (sortBy === "name-asc") {
+            sortedEmployees.sort(function (a, b) {
+                return a.name.localeCompare(b.name);
+            });
+        } else if (sortBy === "name-desc") {
+            sortedEmployees.sort(function (a, b) {
+                return b.name.localeCompare(a.name);
+            });
+
+        } else if (sortBy === "date-new") {
+            sortedEmployees.sort(function (a, b) {
+                return new Date(b.joined) - new Date(a.joined);
+            });
+        } else if (sortBy === "date-old") {
+            sortedEmployees.sort(function (a, b) {
+                return new Date(a.joined) - new Date(b.joined);
+            });
+        }
+
+        return sortedEmployees;
     }
 
 
@@ -122,6 +221,12 @@ $(document).ready(function () {
     $("#departmentFilter").on("change", function () {
         filterEmployees();
     });
+
+
+    $("#sortEmployees").on("change", function () {
+        filterEmployees();
+    }
+    );
 
     $("#gridView").on("click", function () {
         $("#employee-list").removeClass("list-view");
