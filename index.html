@@ -1,0 +1,53 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Directory</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>Employee Directory</h1>
+        <p>Manage and explore employee information</p>
+    </header>
+
+    <main>
+        <section id="employee-section">
+            <div class="section-header">
+                <div>
+                    <h2>Team Directory</h2>
+                    <p>Explore our team members</p>
+                </div>
+
+                <p id="employee-count">0 Employees</p>
+            </div>
+
+            <div class="search-container">
+                <input type="text" id="searchEmployee" placeholder="Search by name, role or email...">
+
+                <select id="departmentFilter">
+                    <option value="">All Departments</option>
+                    <option value="IT">IT</option>
+                    <option value="HR">HR</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Marketing">Marketing</option>
+                </select>
+            </div>
+
+
+            <div class="view-toggle">
+                <button id="gridView" class="active">Grid View</button>
+                <button id="listView">List View</button>
+            </div>
+
+            <div id="employee-list"></div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

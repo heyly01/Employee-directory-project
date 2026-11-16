@@ -1,0 +1,397 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: cadetblue;
+    color: #243b55;
+    line-height: 1.6;
+}
+
+header {
+    background-color: azure;
+    color: cadetblue;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+#employee-section {
+    background-color: azure;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.section-header h2 {
+    color: #243b55;
+    margin-bottom: 5px;
+}
+
+.section-header p {
+    color: #526b80;
+}
+
+#employee-count {
+    font-weight: bold;
+}
+
+.search-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.search-container input,
+.search-container select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #9aafb5;
+    border-radius: 7px;
+    background-color: white;
+    color: #243b55;
+    font-size: 15px;
+}
+
+#employee-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.employee-card {
+    background-color: white;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #c5d4d8;
+    border-left: 4px solid #243b55;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.employee-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e1e8eb;
+}
+
+
+.profile {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #092d6e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    flex-shrink: 0;
+}
+
+.employee-info {
+    flex: 1;
+    min-width: 120px;
+}
+
+.employee-info h3 {
+    font-size: 17px;
+    color: #243b55;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.employee-info p {
+    font-size: 13px;
+    color: #526b80;
+}
+
+.department-badge {
+    background-color: #d6f2f2;
+    color: #020a13;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.details-btn {
+    margin-top: 18px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #243b55;
+    color: white;
+    cursor: pointer;
+}
+
+.details-btn:hover {
+    background-color: #3c5e86;
+}
+
+.employee-details {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #c5d4d8;
+    overflow-wrap: anywhere;
+}
+
+.employee-details h4 {
+    color: #243b55;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.employee-details p {
+    margin-bottom: 8px;
+    color: #243b55;
+    font-size: 14px;
+}
+
+.detail-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e1e8eb;
+}
+
+.detail-item strong {
+    min-width: 110px;
+    color: #243b55;
+}
+
+
+.detail-item span {
+    color: #526b80;
+    overflow-wrap: anywhere;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.skill-badge {
+    background-color: #d6f2f2;
+    color: #243b55;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.view-toggle {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.view-toggle button {
+    padding: 9px 16px;
+    border: 1px solid #243b55;
+    border-radius: 6px;
+    background-color: white;
+    color: #243b55;
+    cursor: pointer;
+}
+
+.view-toggle button.active {
+    background-color: #243b55;
+    color: white;
+}
+
+.view-toggle button:hover {
+    background-color: #3c5e86;
+    color: white;
+}
+
+
+/* List View */
+
+#employee-list.list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#employee-list.list-view .employee-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+#employee-list.list-view .employee-header {
+    flex: 1;
+}
+
+#employee-list.list-view .details-btn {
+    margin-top: 0;
+    flex-shrink: 0;
+}
+
+#employee-list.list-view .employee-details {
+    flex: 0 0 100%;
+    width: 100%;
+}
+
+
+@media (max-width: 900px) {
+    main {
+        width: 95%;
+    }
+}
+
+/* Mobile View */
+@media (max-width: 600px) {
+
+    .search-container {
+        flex-direction: column;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    #employee-section {
+        padding: 15px;
+    }
+
+    #employee-list {
+        grid-template-columns: 1fr;
+
+    }
+
+    .employee-card {
+        padding: 14px;
+    }
+
+    .employee-header {
+        gap: 10px;
+    }
+
+    .employee-info {
+        min-width: 0;
+    }
+
+    .department-badge {
+        font-size: 11px;
+        padding: 5px 8px;
+    }
+
+    .details-btn {
+        width: 100%;
+    }
+
+    .detail-item {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .detail-item strong {
+        min-width: auto;
+    }
+
+    #employee-list.list-view .employee-card {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    #employee-list.list-view .employee-header {
+        flex: 1;
+        flex-wrap: wrap;
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    #employee-list.list-view .employee-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    #employee-list.list-view .department-badge {
+        display: none;
+    }
+
+    #employee-list.list-view .details-btn {
+        width: auto;
+        margin-top: 0;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    #employee-list.list-view .employee-details {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+
+}
+
+
+/* Desktop view */
+@media (min-width: 901px) {
+    #employee-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .employee-card {
+        padding: 20px;
+    }
+}
+
+
+/* Tablet View */
+@media (min-width: 601px) and (max-width: 900px) {
+    #employee-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .employee-card {
+        padding: 16px;
+
+    }
+
+    .employee-header {
+        gap: 10px;
+    }
+
+    .department-badge {
+        font-size: 11px;
+    }
+}
