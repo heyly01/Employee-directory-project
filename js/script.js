@@ -219,6 +219,7 @@ $(document).ready(function () {
                     showMessage(response.message, "success");
                     resetForm();
                     loadEmployees();
+
                 } else {
                     showMessage(response.message, "error");
                 }
@@ -457,11 +458,27 @@ $(document).ready(function () {
     });
 
 
+    // function showMessage(message, type) {
+    //     $("#message")
+    //         .removeClass("success error")
+    //         .addClass(type)
+    //         .text(message);
+    // }
+
+    let messageTimeout;
+
     function showMessage(message, type) {
-        $("#message")
+        const $msgBox = $("#message");
+
+        $msgBox
             .removeClass("success error")
             .addClass(type)
-            .text(message);
+            .text(message)
+            .fadeIn();
+
+        messageTimeout = setTimeout(function () {
+            $msgBox.fadeOut();
+        }, 5000);
     }
 
     loadEmployees();
