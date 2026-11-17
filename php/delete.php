@@ -30,7 +30,7 @@ $employees = array_values($filteredEmp);
 
 
 if (saveEmployee($employees)) {
-    response(true, "emploee deleted successfully");
+    response(true, "employee deleted successfully");
 }
 
 response(false, "failed to delete employee", null, 500);
