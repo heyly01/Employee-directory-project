@@ -427,7 +427,7 @@ textarea:focus {
         min-width: 100%;
     }
 
-    .card-actions button {
+    .button-card button {
         font-size: 12px;
     }
 
