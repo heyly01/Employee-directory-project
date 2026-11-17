@@ -1,34 +1,40 @@
 # Responsive Employee Directory
 
-A responsive Employee Directory web application built using HTML5, CSS3, JavaScript, jQuery, PHP, and AJAX. It allows users to explore employee information, search employees, filter by department, and switch between Grid and List views.
+A responsive Employee Directory web application built using HTML5, CSS3, JavaScript, jQuery, PHP, JSON, and AJAX. The application allows users to manage and explore employee information through a dynamic interface without reloading the page.
 
 ## Technologies Used
 
-- **HTML5** – Structure of the application.
-- **CSS3** – Styling and responsive layouts.
-- **JavaScript** – Application functionality.
-- **jQuery** – DOM manipulation and event handling.
-- **PHP** – Employee sample data.
-- **AJAX** – Fetching employee records dynamically without reloading the page.
+- **HTML5** – Structure and semantic elements.
+- **CSS3** – Styling, Flexbox, Grid, and responsive layouts.
+- **JavaScript** – Application functionality and client-side operations.
+- **jQuery** – DOM manipulation, event handling, and AJAX requests.
+- **PHP** – Backend logic and employee data management.
+- **JSON** – Stores employee records without requiring a MySQL database.
+- **AJAX** – Communicates between the frontend and PHP backend without page reloads.
 
 ## Features
 
-- Responsive employee directory layout.
+- Responsive employee directory for mobile, tablet, and desktop.
 - Dynamic employee data loading using jQuery AJAX.
+- Add Employee form opens when the Add Employee button is clicked.
+- Employee registration with personal and professional information.
 - Employee search by name, designation, and email.
 - Department-based filtering.
+- Sorting employees by name and joining date.
 - Grid View and List View toggle.
 - Employee profile avatars using name initials.
-- Department badges.
+- Department and skill badges.
 - Expandable employee details.
+- Employee profile modal.
 - Employee contact information and joining dates.
-- Employee skills displayed as badges.
-- Responsive design for mobile, tablet, and desktop screens.
+- Form validation and duplicate email checking.
+- PHP backend endpoints for employee data operations.
 
 ## Employee Information
 
-The application contains seven sample employee records with information such as:
+The application contains eight sample employee records with information such as:
 
+- Employee ID
 - Employee name
 - Email address
 - Phone number
@@ -54,9 +60,28 @@ Employee-Directory/
 ├── js/
 │   └── script.js
 │
-└── php/
-    └── employees.php
+├── php/
+│   ├── config.php
+│   ├── employees.php
+│   ├── create.php
+│   ├── update.php
+│   └── delete.php
+│
+└── data/
+    └── employees.json
 ```
+
+## PHP Backend Operations
+
+The project uses PHP to manage employee records stored in a JSON file.
+
+| File | HTTP Method | Operation |
+|---|---|---|
+| `employees.php` | GET | Retrieve employee records |
+| `create.php` | POST | Add a new employee |
+| `update.php` | PUT | Update an existing employee |
+| `delete.php` | DELETE | Delete an employee |
+| `config.php` | — | Shared configuration and helper functions |
 
 ## How to Run the Project
 
@@ -79,28 +104,46 @@ http://localhost:8000
 
 ## AJAX Implementation
 
-The application uses jQuery AJAX to request employee information from:
+The application uses jQuery AJAX to communicate with PHP endpoints.
+
+Employee records are retrieved from:
 
 ```text
 php/employees.php
 ```
 
-The PHP file returns employee records in JSON format.
+The PHP backend reads employee information from:
 
-JavaScript processes the response and dynamically displays employee cards without refreshing the page.
+```text
+data/employees.json
+```
+
+The data is returned in JSON format, and JavaScript processes the response to dynamically display employee information without refreshing the page.
 
 ## Responsive Design
 
-The application uses CSS Grid, Flexbox, and media queries to support different screen sizes:
+The application uses:
 
-- Mobile devices
-- Tablets
-- Desktop screens
+- CSS Grid for employee card layouts.
+- Flexbox for alignment and layout management.
+- Media queries for different screen sizes.
+- Responsive form and employee card layouts.
+
+The interface supports mobile devices, tablets, and desktop screens.
 
 ## Project Status
 
 **In Progress**
 
-The main employee directory interface, AJAX integration, search, department filtering, Grid/List views, employee details, and responsive layouts have been implemented.
+The employee directory interface, responsive layouts, JSON-based sample data, PHP configuration, employee retrieval, and employee creation logic have been developed.
 
-Final testing and verification of all functionalities remain.
+Search, department filtering, sorting, Grid/List views, employee details, and profile display have also been implemented.
+
+Further testing and verification of the complete CRUD workflow (Create, Read, Update, Delete), including frontend and backend integration, are in progress.
+
+## Future Improvements
+
+- Integrate MySQL database using PHP.
+- Improve backend validation and error handling.
+- Add authentication and authorization.
+- Improve employee management and data security.
