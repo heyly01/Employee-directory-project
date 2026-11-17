@@ -288,19 +288,6 @@ $(document).ready(function () {
         });
     });
 
-
-    //RESET
-    function resetForm() {
-        $("#employeeForm")[0].reset();
-        $("#employeeId").val("");
-        $("#formHeading").text("Add New Employee");
-        $("#saveBtn").text("Add Employee");
-        $("#cancelBtn").prop("hidden", false);
-    }
-
-    $("#cancelBtn").on("click", resetForm);
-
-
     function filterEmployees() {
 
         let searchValue = $("#searchEmployee").val().toLowerCase();
@@ -457,30 +444,33 @@ $(document).ready(function () {
         }
     });
 
-
-    // function showMessage(message, type) {
-    //     $("#message")
-    //         .removeClass("success error")
-    //         .addClass(type)
-    //         .text(message);
-    // }
-
     let messageTimeout;
 
     function showMessage(message, type) {
-        const $msgBox = $("#message");
+        clearTimeout(messageTimeout);
 
-        $msgBox
+        const $toast = $("#toast-message");
+        $toast
             .removeClass("success error")
             .addClass(type)
             .text(message)
-            .fadeIn();
+            .fadeIn(300);
 
         messageTimeout = setTimeout(function () {
-            $msgBox.fadeOut();
+            $toast.fadeOut(400);
         }, 5000);
     }
 
+    //RESET
+    function resetForm() {
+        $("#employeeForm")[0].reset();
+        $("#employeeId").val("");
+        $("#formHeading").text("Add New Employee");
+        $("#saveBtn").text("Add Employee");
+
+        $(".form-section").slideUp();
+        $("html, body").animate({ scrollTop: $("#employee-list").offset().top }, 400);
+    }
     loadEmployees();
 
 

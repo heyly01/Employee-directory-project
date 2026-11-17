@@ -436,3 +436,25 @@ textarea:focus {
     }
 }
 
+
+.toast-popup {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 14px 22px;
+    border-radius: 6px;
+    color: #ffffff;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.toast-popup.success {
+    background-color: #28a745;
+}
+
+.toast-popup.error {
+    background-color: #dc3545;
+}
+
