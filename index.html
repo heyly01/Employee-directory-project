@@ -1,155 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Directory</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Employee Directory</title>
 
-    <link rel="stylesheet" href="css/style.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-</head>
+        <link rel="stylesheet" href="css/style.css">
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    </head>
 
-<body>
-    <header>
-        <h1>Employee Management System</h1>
-        <p>Manage and explore employee information</p>
-    </header>
+    <body>
+        <header>
+            <h1>Employee Management System</h1>
+            <p>Manage and explore employee information</p>
+        </header>
 
-    <main>
+        <main>
 
-        <section class="form-section">
-            <div class="section-header">
-                <div>
-                    <h2 id="formHeading">Add new employee</h2>
-                    <p>Create or Update employee records</p>
-                </div>
-            </div>
-
-            <form id="employeeForm">
-                <input type="hidden" id="employeeId">
-                <div class="form-grid">
+            <section class="form-section">
+                <div class="section-header">
                     <div>
-                        <label for="name">Full Name</label>
-                        <input type="text" id="name" required>
+                        <h2 id="formHeading">Add new employee</h2>
+                        <p>Create or Update employee records</p>
                     </div>
-
-                    <div>
-                        <label for="email">Email</label>
-                        <input type="email" id="email" required>
-                    </div>
-
-                    <div>
-                        <label for="phone">Phone</label>
-                        <input type="tel" id="phone" required>
-                    </div>
-
-
-                    <div>
-                        <label for="department">Department</label>
-                        <select id="department" required>
-                            <option value="">Select Department</option>
-                            <option value="IT">IT</option>
-                            <option value="HR">HR</option>
-                            <option value="Finance">Finance</option>
-                            <option value="Marketing">Marketing</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="designation">Designation</label>
-                        <input type="text" id="designation" required>
-                    </div>
-
-                    <div>
-                        <label for="location">Location</label>
-                        <input type="text" id="location" required>
-                    </div>
-
-                    <div>
-                        <label for="joined">Joining Date</label>
-                        <input type="date" id="joined" required>
-                    </div>
-
-                    <div>
-                        <label for="skills">Skills</label>
-                        <input type="text" id="skills" placeholder="PHP, JavaScript, HTML">
-                    </div>
-
-
-                </div>
-                <div class="bio-field">
-                    <label for="bio">About Employee</label>
-                    <textarea id="bio" rows="3"></textarea>
                 </div>
 
-                <div class="form-btn">
-                    <button type="submit" id="saveBtn">Add Employee</button>
-                    <button type="button" id="cancelBtn">Cancel</button>
+                <form id="employeeForm">
+                    <input type="hidden" id="employeeId">
+                    <div class="form-grid">
+                        <div>
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+
+                        <div>
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+
+                        <div>
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+
+                        <div>
+                            <label for="department">Department</label>
+                            <select id="department" required>
+                                <option value>Select Department</option>
+                                <option value="IT">IT</option>
+                                <option value="HR">HR</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Marketing">Marketing</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="designation">Designation</label>
+                            <input type="text" id="designation" required>
+                        </div>
+
+                        <div>
+                            <label for="location">Location</label>
+                            <input type="text" id="location" required>
+                        </div>
+
+                        <div>
+                            <label for="joined">Joining Date</label>
+                            <input type="date" id="joined" required>
+                        </div>
+
+                        <div>
+                            <label for="skills">Skills</label>
+                            <input type="text" id="skills"
+                                placeholder="PHP, JavaScript, HTML">
+                        </div>
+
+                    </div>
+                    <div class="bio-field">
+                        <label for="bio">About Employee</label>
+                        <textarea id="bio" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-btn">
+                        <button type="submit" id="saveBtn">Add Employee</button>
+                        <button type="button" id="cancelBtn">Cancel</button>
+                    </div>
+                </form>
+                <p id="message" role="status"></p>
+            </section>
+
+            <section id="employee-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Team Directory</h2>
+                        <p>Explore our team members</p>
+                    </div>
+
+                    <p id="employee-count">0 Employees</p>
                 </div>
-            </form>
-            <p id="message" role="status"></p>
-        </section>
 
-        <section id="employee-section">
-            <div class="section-header">
-                <div>
-                    <h2>Team Directory</h2>
-                    <p>Explore our team members</p>
-                </div>
+                <button type="button" id="addEmployeeBtn">
+                    Add New Employee
+                </button>
 
-                <p id="employee-count">0 Employees</p>
-            </div>
+                <div class="search-container">
+                    <input type="text" id="searchEmployee"
+                        placeholder="Search by name, role or email...">
 
-            <button type="button" id="addEmployeeBtn">
-                Add New Employee
-            </button>
+                    <select id="departmentFilter">
+                        <option value>All Departments</option>
+                        <option value="IT">IT</option>
+                        <option value="HR">HR</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
 
-            <div class="search-container">
-                <input type="text" id="searchEmployee" placeholder="Search by name, role or email...">
-
-                <select id="departmentFilter">
-                    <option value="">All Departments</option>
-                    <option value="IT">IT</option>
-                    <option value="HR">HR</option>
-                    <option value="Finance">Finance</option>
-                    <option value="Marketing">Marketing</option>
-                </select>
-
-                <!-- <div class="sort-controls">
+                    <!-- <div class="sort-controls">
                     <label for="sortEmployees">Sort Employees:</label> -->
                     <select id="sortEmployees">
-                        <option value="">Default Order</option>
+                        <option value>Default Order</option>
                         <option value="name-asc">Name (A-Z)</option>
                         <option value="name-desc">Name (Z-A)</option>
-                        <option value="date-new">Joining Date (Newest First)</option>
-                        <option value="date-old">Joining Date (Oldest First)</option>
+                        <option value="date-new">Joining Date (Newest
+                            First)</option>
+                        <option value="date-old">Joining Date (Oldest
+                            First)</option>
                     </select>
-                <!-- </div> -->
+                    <!-- </div> -->
 
-            </div>
+                </div>
 
-            <div class="view-toggle">
-                <button type="button" id="gridView" class="active">Grid View</button>
-                <button type="button" id="listView">List View</button>
-            </div>
+                <div class="view-toggle">
+                    <button type="button" id="gridView" class="active">Grid
+                        View</button>
+                    <button type="button" id="listView">List View</button>
+                </div>
 
-            <div id="employee-list">Loading employees......</div>
-        </section>
-    </main>
+                <div id="employee-list">Loading employees......</div>
+            </section>
+        </main>
 
-    <div class="profile-modal" id="profileModal">
-        <div class="profile-content">
-            <button class="profile-close" id="profileClose">&times;</button>
-            <h2>Employee Profile</h2>
-            <div id="profileDetails">
+        <div class="profile-modal" id="profileModal">
+            <div class="profile-content">
+                <button class="profile-close" id="profileClose">&times;</button>
+                <h2>Employee Profile</h2>
+                <div id="profileDetails">
 
+                </div>
             </div>
         </div>
-    </div>
-    <div id="toast-message" class="toast-popup"></div>
+        <div id="toast-message" class="toast-popup"></div>
 
-    <script src="js/script.js"></script>
-</body>
+        <script src="js/script.js"></script>
+    </body>
 
 </html>
