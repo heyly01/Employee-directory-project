@@ -26,6 +26,7 @@ function saveEmployee($employees)
     global $file;
 
     $json = json_encode($employees, JSON_PRETTY_PRINT);
+
     return file_put_contents($file, $json, LOCK_EX) !== false;
 }
 
@@ -34,6 +35,7 @@ function response($success, $message, $data = null, $status = 200)
 {
 
     http_response_code($status);
+
     echo json_encode([
         "success" => $success,
         "message" => $message,
